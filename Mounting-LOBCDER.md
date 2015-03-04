@@ -18,7 +18,7 @@ $sudo mkdir /media/$USER/lobcder
   * Now we are ready to mount lobcder. 
 
 <code>
-$sudo mount -t davfs https://lobcder.vph.cyfronet.pl/lobcder/dav \
+$sudo mount -t davfs https://hostname/lobcder/dav \
 /media/$USER/lobcder -o rw,uid=$USER
 </code>
 
