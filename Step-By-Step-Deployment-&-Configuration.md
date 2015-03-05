@@ -3,9 +3,9 @@ This deployment and configuration is done on an Ubuntu 14.04 machine.
 
 To install Oracle Java type: 
 
-`$sudo apt-add-repository ppa:webupd8team/java`  
-`$sudo apt-get update`  
-`$sudo apt-get install oracle-java8-installer`
+`$ sudo add-apt-repository ppa:webupd8team/java` 
+`$ sudo apt-get update` 
+`$ sudo apt-get install oracle-java7-installer`
 
 LOBCDER depends on MySQL to hold its logical file system. We also need git and maven to checkout and build the code:  
 
