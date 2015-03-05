@@ -27,6 +27,6 @@ Create a file named `storageFile` (the name is not important) to contain the URL
 # Deployment 
 Now we can run the build and deployment script:
 
-`./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l \  lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-7.0.59`
+`./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-7.0.59`
 
 
