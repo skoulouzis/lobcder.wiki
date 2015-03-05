@@ -48,4 +48,13 @@ Although in theory LOBCDER is ready you have to check the lobcder.properties fil
 
 `replication.policy=nl.uva.cs.lobcder.replication.policy.RandomReplicationPolicy` : Copies all files to a random storage backend
 
+*`replication.number.of.sites`: Set the number of sites to replicate files to. This property only affects  replication policy `FastestSiteReplicationPolicy` & `RandomReplicationPolicy`
+
+*`redirect.get`: If LOBCDER will redirect GET requests. This only works with LOBCDER workers so you need to set it to false: `redirect.get=false`
+
+*`backend.working.folder.name`: Base directory to save files on the storage backends. If the base directory is set to:  `LOBCDER-REPLICA` and the folder doesn't exist on the backend, it will be cerated. So for example in `sftp://user1@hostname1/home/user` all files will be saved in `/home/user/LOBCDER-REPLICA` 
+
+*`do.request.loging`: Enable/disable logging requests into the database.
+
+*`sweepers.interval`: The interval for the replication and delete sweepers to run in mills 
 
