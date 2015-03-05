@@ -9,12 +9,22 @@ LOBCDER depends on MySQL to hold its logical file system. We also need git and m
 
  `$sudo apt-get -q -y --force-yes  install mysql-server mysql-client maven2 git`
 
+Download & extract Apache Tomcat (Tomcat 8 is will not work. Use Tomcat 6 or 7): 
+
+`$wget http://apache.mirror1.spango.com/tomcat/tomcat-7/v7.0.59/bin/apache-tomcat-7.0.59.tar.gz`
+`$tar -xavf apache-tomcat-7.0.59.tar.gz`
+
 Download the deployment script: 
 
-`$wget https://github.com/skoulouzis/lobcder/blob/dev/lobcder-master/scripts/deployMaster.sh`
+`$wget https://github.com/skoulouzis/lobcder/blob/dev/lobcder-master/scripts/deployMaster.sh`  
+
 
 Create a file to contain the URL's and credentials of your storage backends. Assuming we can use two storage backends, an sftp and a webdav, the file will look like this: 
 
-`sftp://user1@hostname1 user password`  
-`webdavssl://user2@hostname2 user2 password`
+`sftp://user1@hostname1/home/user user password`  
+`webdavssl://user2@hostname2/some/path user2 password`
+
+Now we can run the build and deployment script: 
+
+
 
