@@ -60,7 +60,7 @@ Sets the replication policy:
 
 * `replication.policy=nl.uva.cs.lobcder.replication.policy.FullRedundancyReplicationPolicy` : Copies all files to all available storage backends 
 
-* `replication.policy=nl.uva.cs.lobcder.replication.policy.FirstSiteReplicationPolicy`: Copies all files to the first storage backend added (for this example that would be sftp://user1@hostname1/home/user user password)
+* `replication.policy=nl.uva.cs.lobcder.replication.policy.FirstSiteReplicationPolicy`: Copies all files to the first storage backend added (for this example that would be sftp://user1@hostname1/home/user)
 
 * `replication.policy=nl.uva.cs.lobcder.replication.policy.FastestSiteReplicationPolicy`: Copies all files to the fastest storage backend. This is a weighted random selection where the fastest site is more likely to be selected
 
