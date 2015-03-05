@@ -16,15 +16,17 @@ Download & extract Apache Tomcat (Tomcat 8 is will not work. Use Tomcat 6 or 7):
 
 Download the deployment script: 
 
-`$wget https://github.com/skoulouzis/lobcder/blob/dev/lobcder-master/scripts/deployMaster.sh`  
+`$wget https://raw.githubusercontent.com/skoulouzis/lobcder/dev/lobcder-master/scripts/deployMaster.sh`  
 
 
-Create a file to contain the URL's and credentials of your storage backends. Assuming we can use two storage backends, an sftp and a webdav, the file will look like this: 
+Create a file named `storageFile` (the name is not important) to contain the URL's and credentials of your storage backends. Assuming we can use two storage backends, an sftp and a webdav, the file will look like this: 
 
 `sftp://user1@hostname1/home/user user password`  
 `webdavssl://user2@hostname2/some/path user2 password`
 
-Now we can run the build and deployment script: 
+# Deployment 
+Now we can run the build and deployment script:
 
+`./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-7.0.59`
 
 
