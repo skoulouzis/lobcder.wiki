@@ -11,12 +11,12 @@ LOBCDER depends on MySQL to hold its logical file system. We also need git and m
 
  `$sudo apt-get -q -y --force-yes  install mysql-server mysql-client maven2 git`
 
-Download & extract Apache Tomcat (Use Tomcat 6 or 7): 
+Download & extract Apache Tomcat (Use Tomcat 6): 
 
-`$wget http://apache.mirror1.spango.com/tomcat/tomcat-7/v7.0.59/bin/apache-tomcat-7.0.59.tar.gz`
-`$tar -xavf apache-tomcat-7.0.59.tar.gz`  
+`$wget http://apache.mirror.triple-it.nl/tomcat/tomcat-6/v6.0.43/bin/apache-tomcat-6.0.43.tar.gz`
+`$tar -xavf apache-tomcat-6.0.43.tar.gz`  
 
-Set the Java environment variables in Tomcat. in the the bin directory with Create a file named setenv.sh in apache-tomcat-7.0.59/bin and set its contents: 
+Set the Java environment variables in Tomcat. in the the bin directory with Create a file named setenv.sh in apache-tomcat-6.0.43/bin and set its contents: 
  `JAVA_HOME=/usr/lib/jvm/java-8-oracle/` 
 `JRE_HOME=/usr/lib/jvm/java-8-oracle/`
 
@@ -33,11 +33,11 @@ Create a file named `storageFile` (the name is not important) to contain the URL
 # Deployment 
 Now we can run the build and deployment script:
 
-`./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-7.0.59`
+`./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-6.0.43`
 
 After some time and a lot of messages and if everything went OK you will see this message: 
 
-`If everything went OK look at ./apache-tomcat-7.0.59/webapps/lobcder/WEB-INF/classes/lobcder.properties`
+`If everything went OK look at ./apache-tomcat-6.0.43/webapps/lobcder/WEB-INF/classes/lobcder.properties`
  
 
 # Configuration
