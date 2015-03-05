@@ -79,3 +79,14 @@ This is about experimental features and should be set to false: `do.prediction=f
 
 ### `sdn.controller.use`
 This is about experimental features and should be set to false: `sdn.controller.use=false`
+
+### tokens.deletesweep.count
+Not in use. 
+
+### mi.cert.pub.der 
+The file of the public key used to validate tickets. If you don't want users with VPH-Share accounts to be able to use LOBCDER replace this with `mi.cert.pub.der=NON`
+
+###  mi.cert.alg
+The algorithm used for validate tickets can be DAS or RSA
+
+ 
