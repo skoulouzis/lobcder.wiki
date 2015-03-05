@@ -29,4 +29,8 @@ Now we can run the build and deployment script:
 
 `./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-7.0.59`
 
+After some time and a lot of messages and if everything went OK you will see this message: 
+
+`If everything went OK look at ./apache-tomcat-7.0.59/webapps/lobcder/WEB-INF/classes/lobcder.properties`
+ 
 
