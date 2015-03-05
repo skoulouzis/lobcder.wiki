@@ -14,7 +14,11 @@ LOBCDER depends on MySQL to hold its logical file system. We also need git and m
 Download & extract Apache Tomcat (Tomcat 8 is will not work. Use Tomcat 6 or 7): 
 
 `$wget http://apache.mirror1.spango.com/tomcat/tomcat-7/v7.0.59/bin/apache-tomcat-7.0.59.tar.gz`
-`$tar -xavf apache-tomcat-7.0.59.tar.gz`
+`$tar -xavf apache-tomcat-7.0.59.tar.gz`  
+
+Set the Java environment variables in Tomcat. in the the bin directory with Create a file named setenv.sh in apache-tomcat-7.0.59/bin and set its contents: 
+ `JAVA_HOME=/usr/lib/jvm/java-8-oracle/` 
+`JRE_HOME=/usr/lib/jvm/java-8-oracle/`
 
 Download the deployment script: 
 
