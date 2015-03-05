@@ -63,4 +63,3 @@ Although in theory LOBCDER is ready you have to check the lobcder.properties fil
 *`do.prediction`: This is about experimental features and should be set to false: `do.prediction=false`
 
 *`sdn.controller.use`: This is about experimental features and should be set to false: `sdn.controller.use=false`
-The rest of the properties 
