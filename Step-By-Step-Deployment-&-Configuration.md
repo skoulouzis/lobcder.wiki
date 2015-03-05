@@ -36,6 +36,16 @@ Now we can run the build and deployment script:
 
 `./deployMaster.sh -n lobcderDB -p lobcderDBPassword -u root -a mysqlRootPassword -f storageFile -l lobcderAdmin -s lobcderAdmin -c ./apache-tomcat-6.0.43`
 
+The arguments for the script are:  
+-n Database name. This will hold the logical file system  
+-p Database password for the lobcder service user. This is the user that will make the queries for file names, storage backend passwords, replication, etc.  
+-u mysql username. The root DB name  
+-a mysql password. The root password  
+-l lobcder admin username  
+-s lobcder admin password 
+-f Storage site description file. Format: . Available implementations: sftp://host:PORT/, swift(ssl)://host:PORT/, webdav(ssl)://host:PORT/, file://host:PORT/  
+-c Path where tomcat is. The equivelat of $CATALINA_HOME   
+
 After some time and a lot of messages and if everything went OK you will see this message: 
 
 `If everything went OK look at ./apache-tomcat-6.0.43/webapps/lobcder/WEB-INF/classes/lobcder.properties`
