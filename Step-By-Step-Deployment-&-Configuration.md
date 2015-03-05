@@ -34,3 +34,18 @@ After some time and a lot of messages and if everything went OK you will see thi
 `If everything went OK look at ./apache-tomcat-7.0.59/webapps/lobcder/WEB-INF/classes/lobcder.properties`
  
 
+# Configuration
+
+Although in theory LOBCDER is ready you have to check the lobcder.properties file to tune LOBCDER. Edit the `./apache-tomcat-7.0.59/webapps/lobcder/WEB-INF/classes/lobcder.properties` to set the properties you want: 
+
+* `replication.policy`: Sets the replication policy. Available values:
+
+`replication.policy=nl.uva.cs.lobcder.replication.policy.FullRedundancyReplicationPolicy` : Copies all files to all available storage backends 
+
+`replication.policy=nl.uva.cs.lobcder.replication.policy.FirstSiteReplicationPolicy`: Copies all files to the first storage backend added (for this example that would be sftp://user1@hostname1/home/user user password)
+
+`replication.policy=nl.uva.cs.lobcder.replication.policy.FastestSiteReplicationPolicy`: Copies all files to the fastest storage backend. This is a weighted random selection where the fastest site is more likely to be selected
+
+`replication.policy=nl.uva.cs.lobcder.replication.policy.RandomReplicationPolicy` : Copies all files to a random storage backend
+
+
