@@ -99,4 +99,11 @@ The file of the public key used to validate tickets. If you don't want users wit
 ###  mi.cert.alg
 The algorithm used for validate tickets can be DAS or RSA
 
+
+After you set the properties start tomcat: 
+
+`./apache-tomcat-6.0.43/bin/startup.sh`
+
+You should have a WebDAV server at `http://localhost:8080/lobcder/dav`
+
  
