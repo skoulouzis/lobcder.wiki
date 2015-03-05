@@ -16,9 +16,10 @@ Download & extract Apache Tomcat (Use Tomcat 6):
 `$wget http://apache.mirror.triple-it.nl/tomcat/tomcat-6/v6.0.43/bin/apache-tomcat-6.0.43.tar.gz`   
 `$tar -xavf apache-tomcat-6.0.43.tar.gz`  
 
-Set the Java environment variables in Tomcat. in the the bin directory with Create a file named setenv.sh in apache-tomcat-6.0.43/bin and set its contents: 
- `JAVA_HOME=/usr/lib/jvm/java-8-oracle/` 
-`JRE_HOME=/usr/lib/jvm/java-8-oracle/`
+Set the Java environment variables in Tomcat. in the the bin directory with Create a file named `setenv.sh` in apache-tomcat-6.0.43/bin and set its contents:
+ 
+`JAVA_HOME=/usr/lib/jvm/java-7-oracle/`   
+`JRE_HOME=/usr/lib/jvm/java-7-oracle/`
 
 Download the deployment script: 
 
