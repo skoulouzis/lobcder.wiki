@@ -58,3 +58,9 @@ Although in theory LOBCDER is ready you have to check the lobcder.properties fil
 
 *`sweepers.interval`: The interval for the replication and delete sweepers to run in mills 
 
+*`metadata.repository.use`: Whether or not to use a metadata repository. This property is specific the to the metadata repository and should set to false: `metadata repository=false`
+
+*`do.prediction`: This is about experimental features and should be set to false: `do.prediction=false`
+
+*`sdn.controller.use`: This is about experimental features and should be set to false: `sdn.controller.use=false`
+The rest of the properties 
