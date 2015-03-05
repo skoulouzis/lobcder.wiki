@@ -11,7 +11,7 @@ LOBCDER depends on MySQL to hold its logical file system. We also need git and m
 
  `$sudo apt-get -q -y --force-yes  install mysql-server mysql-client maven2 git`
 
-Download & extract Apache Tomcat (Tomcat 8 is will not work. Use Tomcat 6 or 7): 
+Download & extract Apache Tomcat (Use Tomcat 6 or 7): 
 
 `$wget http://apache.mirror1.spango.com/tomcat/tomcat-7/v7.0.59/bin/apache-tomcat-7.0.59.tar.gz`
 `$tar -xavf apache-tomcat-7.0.59.tar.gz`  
