@@ -13,7 +13,7 @@ LOBCDER depends on MySQL to hold its logical file system. We also need git and m
 
 Download & extract Apache Tomcat (Use Tomcat 6): 
 
-`$wget http://apache.mirror.triple-it.nl/tomcat/tomcat-6/v6.0.43/bin/apache-tomcat-6.0.43.tar.gz`
+`$wget http://apache.mirror.triple-it.nl/tomcat/tomcat-6/v6.0.43/bin/apache-tomcat-6.0.43.tar.gz`   
 `$tar -xavf apache-tomcat-6.0.43.tar.gz`  
 
 Set the Java environment variables in Tomcat. in the the bin directory with Create a file named setenv.sh in apache-tomcat-6.0.43/bin and set its contents: 
