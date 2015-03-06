@@ -38,8 +38,8 @@ This is an example of how to do it with cadaver:
 `dav:/lobcder/dav/home/user> mkdir test`
 
 2. Get the available backends and their exact url (you'll need it to set the data-location-preference property) check the 1avail-storage-sites property`:  
-dav:/lobcder/dav/home/user> propget test
-Fetching properties for `test':  
+`dav:/lobcder/dav/home/user> propget test`  
+`Fetching properties for `test':`   
 `custom: data-distribution = []`  
 `custom: dri-supervised = false`  
 `custom: dri-checksum-MD5 = null`  
