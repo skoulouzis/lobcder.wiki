@@ -48,7 +48,7 @@ Fetching properties for `test':
 `custom: description =`  
 `custom: data-location-preference =`  
 `custom: encrypt = []` 
-`custom: avail-storage-sites = [swift://host1/v2.0/,webdavssl://host2/lobcder/]`  
+`**custom: avail-storage-sites = [swift://host1/v2.0/,webdavssl://host2/lobcder/]**`  
 `DAV: lockscope = io.milton.property.PropertySource$PropertyMetaData@3846d3c1`  
 `custom: ttl =`  
 `DAV: supported-report-set =`  
@@ -66,4 +66,46 @@ Fetching properties for `test':
 `DAV: getetag = "368_1919627634"`  
 `DAV: displayname = test`
 
-3. Now you can set the `data-location-preference`:
+3. Now you can set the `data-location-preference`:   
+
+`dav:/lobcder/dav/home/user> set namespace custom:`  
+`dav:/lobcder/dav/> propset test data-location-preference webdavssl://host2/lobcder/`
+
+4. Now all files and folders under the test folder will inherit this property. This means that every file that is created under test will be replicated only towebdavssl://host2/lobcder/.  If the URL is not set correctly or doesn't exist the files will be replicated according the default policy. So when putting a file in the test folder:
+
+`dav:/lobcder/dav/home/user> cd test`  
+`dav:/lobcder/dav/home/user/test/> put file`
+
+After some seconds (depending on the replication queue) if you run propget:
+
+`dav:/lobcder/dav/home/user/test/> propget file`  
+`Fetching properties for `file':`  
+`**custom: data-distribution = [webdavssl://host2/lobcder//f6291111-702a-4426-ba86-3f74755cf807-file]**`  
+`custom: dri-supervised = false`  
+`custom: dri-checksum-MD5 =`  
+`custom: dri-last-validation-date-ms = 0`  
+`custom: dri-status =`  
+`custom: description =`  
+`custom: data-location-preference = webdavssl://host2/lobcder/`
+`custom: encrypt = [[webdavssl://host2/,false]]`  
+`custom: avail-storage-sites = [swift://host1/v2.0/,webdavssl://host2]`  
+`DAV: lockscope = io.milton.property.PropertySource$PropertyMetaData@3846d3c1`  
+`custom: ttl =`  
+`DAV: supported-report-set =`  
+`DAV: iscollection = FALSE`  
+`DAV: resourcetype =`  
+`DAV: creationdate = 2014-12-22T14:45:19Z`  
+`DAV: quota-used-bytes =`  
+`DAV: isreadonly = TRUE`  
+`DAV: quota-available-bytes =`  
+`DAV: getcontenttype = application/octet-stream`  
+`DAV: name = file`  
+`DAV: getcontentlength = 37`  
+`DAV: getlastmodified = Mon, 22 Dec 2014 14:45:19 GMT`   
+`DAV: getcreated = 2014-12-22T14:45:19Z`  
+`DAV: getetag = "391_1920311634"`  
+`DAV: displayname = file`  
+
+
+
+
