@@ -65,3 +65,5 @@ Fetching properties for `test':
 `DAV: getcreated = 2014-12-22T14:33:55Z`  
 `DAV: getetag = "368_1919627634"`  
 `DAV: displayname = test`
+
+3. Now you can set the `data-location-preference`:
