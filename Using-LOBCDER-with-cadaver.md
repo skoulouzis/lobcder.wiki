@@ -8,7 +8,7 @@ $sudo apt-get install cadaver
 </code>
 
 
-Now we can log in with cadaver:
+Now we can login with cadaver:
 <code>
 $cadaver https://lobcder.vph.cyfronet.pl/lobcder/dav
 </code>
