@@ -79,8 +79,8 @@ This is an example of how to do it with cadaver:
 After some seconds (depending on the replication queue) if you run propget:
 
 `dav:/lobcder/dav/home/user/test/> propget file`  
-`Fetching properties for 'file':` 
-**custom: data-distribution = [webdavssl://host2/lobcder//f6291111-702a-4426-ba86-3f74755cf807-file]** 
+
+**custom: data-distribution = [webdavssl://host2/lobcder//f6291111-702a-4426-ba86-3f74755cf807-file]**   
 `custom: dri-supervised = false`   
 `custom: dri-checksum-MD5 =`   
 `custom: dri-last-validation-date-ms = 0`  
