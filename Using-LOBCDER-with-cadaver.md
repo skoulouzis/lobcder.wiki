@@ -43,13 +43,13 @@ Fetching properties for `test':
 `custom: data-distribution = []`  
 `custom: dri-supervised = false`  
 `custom: dri-checksum-MD5 = null`  
-`custom: dri-last-validation-date-ms = 0`  `
+`custom: dri-last-validation-date-ms = 0` 
 `custom: dri-status =`  
 `custom: description =`  
 `custom: data-location-preference =`  
 `custom: encrypt = []` 
-`custom: avail-storage-sites = [swift://host1/v2.0/,webdavssl://host2/lobcder/]`  `
-DAV: lockscope = io.milton.property.PropertySource$PropertyMetaData@3846d3c1`  
+`custom: avail-storage-sites = [swift://host1/v2.0/,webdavssl://host2/lobcder/]`  
+`DAV: lockscope = io.milton.property.PropertySource$PropertyMetaData@3846d3c1`  
 `custom: ttl =`  
 `DAV: supported-report-set =`  
 `DAV: iscollection = TRUE`  
