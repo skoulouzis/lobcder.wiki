@@ -1,2 +1,3 @@
 # BitKinex
-When using BitKinex to download files there may be the case that some files are not downloaded due to many error. If the errors are "Bad Request" this means that BitKinex tries to use [Byte serving](http://en.wikipedia.org/wiki/Byte_serving)
+When using BitKinex to download files there may be the case that some files are not downloaded due to many error. If the errors are "Bad Request" this means that BitKinex tries to use [Byte serving](http://en.wikipedia.org/wiki/Byte_serving). 
+LOBCDER may support [Byte serving](http://en.wikipedia.org/wiki/Byte_serving) depending on its storage backends. This means that when a range of bytes is requested (say from 100 to 500) LOBCDER will try to find a storage backend that supports random access files to start reading the requested file from the 100th byte. If the backend doesn't support random access files LOBCDER will return a "Bad Request" . 
