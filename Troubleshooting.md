@@ -1,0 +1,2 @@
+# BitKinex
+When using BitKinex to download files there may be the case that some files are not downloaded due to many error. If the errors are "Bad Request" this means that BitKinex tries to use [Byte serving](http://en.wikipedia.org/wiki/Byte_serving)
