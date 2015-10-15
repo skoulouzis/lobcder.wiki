@@ -1,3 +1,12 @@
+# Get the IP address with the most requests 
+`select remoteAddr,`
+`count(*) as count, `
+`(sum(elapsedTime) *1.66667e-5) as elapsed_sum`
+`from requests_table`
+`where methodName = 'GET'`
+`group by remoteAddr`
+`order by count DESC;`
+
 # Show elapsed time and request count from specific IP
 Create and fill calendar table to join with requests
 
