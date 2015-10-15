@@ -46,7 +46,7 @@ Run the query and insert it to the requests_table_tmp.
 `where methodName = 'GET'`
 `and userName != 'tester'`
 `and remoteAddr ='192.168.100.1'`
-`GROUP BY YEAR(timeStamp), MONTH(timeStamp), DAY(`timeStamp`);`
+`GROUP BY YEAR(timeStamp), MONTH(timeStamp), DAY(timeStamp);`
 
 
 Now do the join.
