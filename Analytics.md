@@ -23,10 +23,36 @@ Create and fill calendar table to join with requests
 
 Create temporary table to hold the results. Joining the  requests_table and calendar takes for ever.
 
-`DROP TABLE IF EXISTS requests_table_tmp`
+
+`DROP TABLE IF EXISTS requests_table_tmp;`
+
 `CREATE TEMPORARY TABLE IF NOT EXISTS requests_table_tmp (`
  `uid SERIAL PRIMARY KEY,`
  `req_count INT,`
  `elapsed_sum DOUBLE,`
- `req_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, INDEX(req_date)`
+ `req_date TIMESTAMP , INDEX(req_date)`
 `) ENGINE=InnoDB;`
+
+Run the query and insert it to the requests_table_tmp.
+
+`TRUNCATE TABLE requests_table_tmp;`
+
+`insert into requests_table_tmp (req_count,elapsed_sum,req_date)`
+`select `
+`count(*) as req_num, `
+`(sum(elapsedTime) *1.66667e-5) as elapsed_sum, `
+`timeStamp as req_date`
+`from requests_table`
+`where methodName = 'GET'`
+`and userName != 'tester'`
+`and remoteAddr ='192.168.100.1'`
+`GROUP BY YEAR(timeStamp), MONTH(timeStamp), DAY(`timeStamp`);`
+
+
+Now do the join.
+
+`SELECT calendar_date, req_count, elapsed_sum`
+`from calendar c `
+    `left join requests_table_tmp pi on `
+        `date(c.calendar_date) = date(pi.req_date)`
+`GROUP BY date(c.calendar_date);`
