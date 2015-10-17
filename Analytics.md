@@ -70,3 +70,12 @@ Now do the join.
 # Parse logs with logstash
 If you want to parse logs created by LOBCDER for logstash and store them in elasticsearch you can use the configuration file in https://github.com/skoulouzis/lobcder/blob/dev/lobcder-tests/etc/logstash-lobcder1.2.2.conf. 
 You will need to edit the configuration file and set the paths that correspond to your setup.
+
+#Query Elasocsearch
+To export usage data to csv use these commands.
+Usage on uploads:
+`for((i=0;i<=2000000;i+=1000)); do curl "localhost:9200/_all/_search?q=rx_size:*&from=$i&size=1000" | jq --raw-output '.hits.hits | .[] | ._source | "\(.logdate)\t\(.rx_source)\t\(.rx_destination)\t\(.rx_speed)\t\(.rx_size)\t\(.rx_sourceLoc.country_code2)\t\(.rx_sourceLoc.country_name)"'; done  >> rx_size.csv`
+
+or for specific dates. For example all of October : 
+
+`for((i=0;i<=2000000;i+=1000)); do curl "localhost:9200/logstash-2013.10.*/_search?q=rx_size:*&from=$i&size=1000" | jq --raw-output '.hits.hits | .[] | ._source | "\(.logdate)\t\(.rx_source)\t\(.rx_destination)\t\(.rx_speed)\t\(.rx_size)\t\(.rx_sourceLoc.country_code2)\t\(.rx_sourceLoc.country_name)"'; done  >> rx_size.csv`
