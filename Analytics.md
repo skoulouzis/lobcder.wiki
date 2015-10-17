@@ -65,3 +65,8 @@ Now do the join.
     `left join requests_table_tmp pi on `
         `date(c.calendar_date) = date(pi.req_date)`
 `GROUP BY date(c.calendar_date);`
+
+
+# Parse logs with logstash
+If you want to parse logs created by LOBCDER for logstash and store them in elasticsearch you can use the configuration file in https://github.com/skoulouzis/lobcder/blob/dev/lobcder-tests/etc/logstash-lobcder1.2.2.conf. 
+You will need to edit the configuration file and set the paths that correspond to your setup.
