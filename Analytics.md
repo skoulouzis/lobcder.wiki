@@ -101,6 +101,7 @@ To check the status of elasticsearch:
 Create the tables. 
 
 For uploads:
+
 `CREATE TABLE  rx_stats (`
  `logdate DATE,`
  `rx_source VARCHAR(5240),`
@@ -110,6 +111,7 @@ For uploads:
 `) ENGINE=InnoDB;`
 
 For downloads:
+
 `CREATE TABLE  tx_stats (`
  `logdate DATE,`
  `tx_source VARCHAR(5240),`
@@ -119,6 +121,7 @@ For downloads:
 `) ENGINE=InnoDB;`
 
 For replications:
+
 `CREATE TABLE  repl_stats (`
  `logdate DATE,`
  `repl_source VARCHAR(5240),`
@@ -128,19 +131,53 @@ For replications:
 `) ENGINE=InnoDB;`
 
 For requests:
-CREATE TABLE  req_stats (
- logdate DATE,
- req_source_country_code2 VARCHAR(5240),
- req_source_country_name VARCHAR(5240),
- req_source_city_name VARCHAR(5240),
- req_userAgent VARCHAR(5240),
- req_user VARCHAR(5240),
- req_verb VARCHAR(5240),
- req_contLen BIGINT,
- req_contType VARCHAR(5240),
- req_elapsed DOUBLE, 
- req_contType1 VARCHAR(5240),
- req_queryString VARCHAR(5240),
- req_URL VARCHAR(5240)
-) ENGINE=InnoDB;
 
+`CREATE TABLE  req_stats (`
+ `logdate DATE,`
+ `req_source_country_code2 VARCHAR(5240),`
+ `req_source_country_name VARCHAR(5240),`
+ `req_source_city_name VARCHAR(5240),`
+ `req_userAgent VARCHAR(5240),`
+ `req_user VARCHAR(5240),`
+ `req_verb VARCHAR(5240),`
+ `req_contLen BIGINT,`
+ `req_contType VARCHAR(5240),`
+ `req_elapsed DOUBLE, `
+ `req_contType1 VARCHAR(5240),`
+ `req_queryString VARCHAR(5240),`
+ `req_URL VARCHAR(5240)`
+`) ENGINE=InnoDB;`
+
+Import the csv. 
+For uploads: 
+
+`LOAD DATA LOCAL INFILE 'rx_size.csv' `
+`INTO TABLE repl_stats FIELDS TERMINATED BY '\t' `
+`LINES TERMINATED BY '\n' `
+`(@var1,rx_source,rx_destination,rx_speed,rx_size)`
+`set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
+
+For downloads: 
+
+`LOAD DATA LOCAL INFILE 'tx_size.csv' `
+`INTO TABLE repl_stats FIELDS TERMINATED BY '\t' `
+`LINES TERMINATED BY '\n' `
+`(@var1,tx_source,tx_destination,tx_speed,tx_size)`
+`set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
+
+For replications:
+
+`LOAD DATA LOCAL INFILE 'repl_size.csv' `
+`INTO TABLE repl_stats FIELDS TERMINATED BY '\t' `
+`LINES TERMINATED BY '\n' `
+`(@var1,repl_source,repl_destination,repl_speed,repl_size)`
+`set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
+
+For requests:
+
+`LOAD DATA LOCAL INFILE 'req_size.csv' `
+`INTO TABLE req_stats FIELDS TERMINATED BY '\t' `
+`LINES TERMINATED BY '\n' `
+`(@var1,req_source_country_code2,req_source_country_name,req_source_city_name,req_userAgent,req_user,req_verb,req_contLen,req_contType,`
+`req_elapsed,req_contType1,req_queryString,req_URL)`
+`set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
