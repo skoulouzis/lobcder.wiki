@@ -57,7 +57,7 @@ $echo "login password" >> $HOME/.netrc
 </code>
 
 
-# Setting Location Preference
+##  Setting Location Preference
 
 Since LOBCDER can use many storage backends in any location you may want to influence the replication policy for some files. This is done by setting the `data-location-preference` property. 
 
