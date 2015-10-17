@@ -95,3 +95,52 @@ To list all indexes (dates in our case) in elasicsearch:
 
 To check the status of elasticsearch: 
 `curl -XGET 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s&pretty=true'`
+
+
+##Import the exported csv files to mysql 
+Create the tables. 
+
+For uploads:
+`CREATE TABLE  rx_stats (`
+ `logdate DATE,`
+ `rx_source VARCHAR(5240),`
+ `rx_destination VARCHAR(5240),`
+ `rx_speed DOUBLE, `
+ `rx_SIZE DOUBLE`
+`) ENGINE=InnoDB;`
+
+For downloads:
+`CREATE TABLE  tx_stats (`
+ `logdate DATE,`
+ `tx_source VARCHAR(5240),`
+ `tx_destination VARCHAR(5240),`
+ `tx_speed DOUBLE, `
+ `tx_SIZE DOUBLE`
+`) ENGINE=InnoDB;`
+
+For replications:
+`CREATE TABLE  repl_stats (`
+ `logdate DATE,`
+ `repl_source VARCHAR(5240),`
+ `repl_destination VARCHAR(5240),`
+ `repl_speed DOUBLE, `
+ `repl_SIZE DOUBLE`
+`) ENGINE=InnoDB;`
+
+For requests:
+CREATE TABLE  req_stats (
+ logdate DATE,
+ req_source_country_code2 VARCHAR(5240),
+ req_source_country_name VARCHAR(5240),
+ req_source_city_name VARCHAR(5240),
+ req_userAgent VARCHAR(5240),
+ req_user VARCHAR(5240),
+ req_verb VARCHAR(5240),
+ req_contLen BIGINT,
+ req_contType VARCHAR(5240),
+ req_elapsed DOUBLE, 
+ req_contType1 VARCHAR(5240),
+ req_queryString VARCHAR(5240),
+ req_URL VARCHAR(5240)
+) ENGINE=InnoDB;
+
