@@ -135,6 +135,14 @@ After some seconds (depending on the replication queue) if you run propget:
 `DAV: getetag = "391_1920311634"`  
 `DAV: displayname = file`  
 
+# Follow redirects and resume downloads with curl
+
+Follow redirects (returned code 302):
+`curl -u user:pass -C - -O -L https://lobcder.vph.cyfronet.pl/lobcder/dav/file `
+
+Resume a download. This command in bash keeps trying to download a file till the download is complete:
+`export ec=18; while [ $ec -eq 18 ]; do curl -O -C - -L --request GET -u user:pass https://lobcder.vph.cyfronet.pl/lobcder/dav/file `; export ec=$?; done`
+
 
 
 
