@@ -183,8 +183,8 @@ For requests:
 `set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
 
 # Get the elapsed time between to GET requests from a specific IP 
-SELECT A.uid, A.timeStamp, (B.timeStamp - A.timeStamp) AS timedifference
+`SELECT A.uid, A.timeStamp, (B.timeStamp - A.timeStamp) AS timedifference
 FROM requests_table A CROSS JOIN requests_table B
 WHERE B.uid IN (SELECT MIN(C.uid) FROM requests_table C WHERE C.uid > A.uid) 
 and A.methodName = 'GET' and A.userName !='tester' and A.remoteAddr like '10.%'
-ORDER BY A.uid ASC;
+ORDER BY A.uid ASC;`
