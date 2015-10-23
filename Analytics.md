@@ -181,3 +181,10 @@ For requests:
 `(@var1,req_source_country_code2,req_source_country_name,req_source_city_name,req_userAgent,req_user,req_verb,req_contLen,req_contType,`
 `req_elapsed,req_contType1,req_queryString,req_URL)`
 `set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
+
+# Get the elapsed time between to GET requests from a specific IP 
+SELECT A.uid, A.timeStamp, (B.timeStamp - A.timeStamp) AS timedifference
+FROM requests_table A CROSS JOIN requests_table B
+WHERE B.uid IN (SELECT MIN(C.uid) FROM requests_table C WHERE C.uid > A.uid) 
+and A.methodName = 'GET' and A.userName !='tester' and A.remoteAddr like '10.%'
+ORDER BY A.uid ASC;
