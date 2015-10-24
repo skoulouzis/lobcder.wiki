@@ -183,12 +183,15 @@ For requests:
 `set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
 
 # Get the elapsed time between to GET requests from a specific IP 
+It's not pretty but it works.
 
-`DROP TABLE IF EXISTS requests_table_tmp;`
+`DROP TABLE IF EXISTS requests_table_tmp1;`
 
-`CREATE TEMPORARY TABLE IF NOT EXISTS requests_table_tmp (uid SERIAL PRIMARY KEY, req_date TIMESTAMP , INDEX(req_date), folder varchar(512) ) ENGINE=InnoDB;`
+`CREATE TEMPORARY TABLE IF NOT EXISTS requests_table_tmp1 ( 
+uid SERIAL PRIMARY KEY, req_date TIMESTAMP , INDEX(req_date), folder varchar(512) ) 
+ENGINE=InnoDB;`
 
-`insert into requests_table_tmp(uid,req_date,folder)
+`insert into requests_table_tmp1(uid,req_date,folder)
 select 
 uid,
 `timeStamp`,
@@ -197,5 +200,28 @@ from requests_table
 where methodName = 'GET' and userName !='tester' and remoteAddr like '10.%' 
 group by timeStamp;`
 
+
+`DROP TABLE IF EXISTS requests_table_tmp2;`
+
+`CREATE TEMPORARY TABLE IF NOT EXISTS requests_table_tmp2 ( 
+uid SERIAL PRIMARY KEY, req_date TIMESTAMP , INDEX(req_date), folder varchar(512) ) 
+ENGINE=InnoDB;`
+
+`insert into requests_table_tmp2(uid,req_date,folder)
+select 
+uid,
+`timeStamp`,
+SUBSTRING_INDEX(requestURL, '/', LENGTH(`requestURL`) - LENGTH(REPLACE(`requestURL`, '/', '')) )  as folder
+from requests_table 
+where methodName = 'GET' and userName !='tester' and remoteAddr like '10.%' 
+group by timeStamp;`
+
+
+`select 
+requests_table_tmp1.folder as fromFolder,
+requests_table_tmp2.folder as toFolder,
+(requests_table_tmp1.req_date - requests_table_tmp2.req_date) AS timedifference
+from requests_table_tmp1
+JOIN requests_table_tmp2 on requests_table_tmp1.uid = requests_table_tmp2.uid+1`
 
 
