@@ -195,7 +195,7 @@ ENGINE=InnoDB;`
 select 
 uid,
 `timeStamp`,
-SUBSTRING_INDEX(requestURL, '/', LENGTH(`requestURL`) - LENGTH(REPLACE(`requestURL`, '/', '')) )  as folder
+SUBSTRING_INDEX(requestURL, '/', LENGTH(requestURL) - LENGTH(REPLACE(requestURL, '/', '')) )  as folder
 from requests_table 
 where methodName = 'GET' and userName !='tester' and remoteAddr like '10.%' 
 group by timeStamp;`
@@ -211,7 +211,7 @@ ENGINE=InnoDB;`
 select 
 uid,
 `timeStamp`,
-SUBSTRING_INDEX(requestURL, '/', LENGTH(`requestURL`) - LENGTH(REPLACE(`requestURL`, '/', '')) )  as folder
+SUBSTRING_INDEX(requestURL, '/', LENGTH(requestURL) - LENGTH(REPLACE(requestURL, '/', '')) )  as folder
 from requests_table 
 where methodName = 'GET' and userName !='tester' and remoteAddr like '10.%' 
 group by timeStamp;`
