@@ -183,8 +183,19 @@ For requests:
 `set logdate = STR_TO_DATE(@var1, '%M %d,%Y %h:%i:%s %p')`
 
 # Get the elapsed time between to GET requests from a specific IP 
-`SELECT A.uid, A.timeStamp, (B.timeStamp - A.timeStamp) AS timedifference
-FROM requests_table A CROSS JOIN requests_table B
-WHERE B.uid IN (SELECT MIN(C.uid) FROM requests_table C WHERE C.uid > A.uid) 
-and A.methodName = 'GET' and A.userName !='tester' and A.remoteAddr like '10.%'
-ORDER BY A.uid ASC;`
+
+`DROP TABLE IF EXISTS requests_table_tmp;`
+
+`CREATE TEMPORARY TABLE IF NOT EXISTS requests_table_tmp (uid SERIAL PRIMARY KEY, req_date TIMESTAMP , INDEX(req_date), folder varchar(512) ) ENGINE=InnoDB;`
+
+`insert into requests_table_tmp(uid,req_date,folder)
+select 
+uid,
+`timeStamp`,
+SUBSTRING_INDEX(requestURL, '/', LENGTH(`requestURL`) - LENGTH(REPLACE(`requestURL`, '/', '')) )  as folder
+from requests_table 
+where methodName = 'GET' and userName !='tester' and remoteAddr like '149.%' 
+group by timeStamp;`
+
+
+
