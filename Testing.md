@@ -15,6 +15,8 @@ Copy the user certificates to the host machine:
 
 `sudo docker ps`
 
+Take the id from the previous command. If for example it was 'fe379af583ef' use it to copy the certificates:
+ 
 `sudo docker cp fe379af583ef:/root/.globus $HOME`
 
 change owner:
