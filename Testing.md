@@ -28,3 +28,20 @@ Initialize the proxy certificate with GRID pass phrase 'pass':
 Test it:
 
 `globus-url-copy -v file:/etc/group gsiftp://172.17.0.2/tmp/group`
+
+Insert the credentials to lobcder:
+
+`INSERT INTO lobcderDB2.credential_table (username, password) VALUES ('user', 'pass');`
+
+Get the credential credintialId:
+
+`select * from lobcderDB2.credential_table where username ='user' and password ='pass';`
+ 
+
+Assuming the credintialId was '3' Insert the storage site url to lobcder:
+
+`INSERT INTO lobcderDB2.storage_site_table (resourceUri, credentialRef, currentNum, currentSize,  uotaNum, quotaSize, isCache, extra, encrypt, private, removing, readOnly) VALUES ('gsiftp://172.17.0.2/root/', 3, NULL, NULL, NULL, NULL, false, NULL, false, false, false, false);`
+
+Now lobcder will be using the gridFTP server from the host in 172.17.0.2
+
+
