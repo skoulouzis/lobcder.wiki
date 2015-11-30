@@ -23,6 +23,23 @@ change owner:
 
 `sudo chown -R $USER $HOME/.globus`
 
+Also copy the host and CA certificates to lobcder if not compiled yet: 
+
+`sudo docker cp fe379af583ef:/etc/grid-security/certificates/ lobcder/lobcder-master/src/main/resources/certs/`
+
+change owner:
+
+`sudo chown -R $USER lobcder/lobcder-master/src/main/resources/certs/`
+
+or in the deployed lobcder instance:
+
+`sudo docker cp fe379af583ef:/etc/grid-security/certificates/ lobcder/lobcder-master/src/main/resources/certs/`
+
+
+change owner:
+
+`sudo chown -R $USER $CATALINA_HOME/webapps/lobcder`
+
 Initialize the proxy certificate with GRID pass phrase 'pass':
 
 `grid-proxy-init -debug`
